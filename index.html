@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">SkillSwap</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#students">Students</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+
+            <button id="themeButton" onclick="toggleTheme()">
+                🌙
+            </button>
+
+            <button onclick="location.href='#join'">
+             Join Now
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Learn Skills. Share Knowledge.
+            </h1>
+
+            <p>
+                Connect with students, exchange your skills,
+                and learn something new together.
+            </p>
+
+            <button>
+                Explore Skills
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Popular Skills -->
+    <section class="skills" id="skills">
+
+        <h2>Popular Skills</h2>
+
+        <div class="skill-container">
+
+            <!-- Python -->
+            <div class="skill-card">
+
+                <h3>🐍 Python</h3>
+
+                <p>
+                    Learn Python programming from other students.
+                </p>
+
+                <button onclick="showStudents('Python')">
+                    View Students
+                </button>
+
+            </div>
+
+
+            <!-- Web Development -->
+            <div class="skill-card">
+
+                <h3>🌐 Web Development</h3>
+
+                <p>
+                    Learn HTML, CSS and JavaScript.
+                </p>
+
+                <button onclick="showStudents('Web Development')">
+                    View Students
+                </button>
+
+            </div>
+
+
+            <!-- UI/UX -->
+            <div class="skill-card">
+
+                <h3>🎨 UI/UX Design</h3>
+
+                <p>
+                    Improve your design and creativity skills.
+                </p>
+
+                <button onclick="showStudents('UI/UX Design')">
+                    View Students
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Students Section -->
+    <section class="students" id="students">
+
+        <h2>Students</h2>
+        <p id="studentCount"></p>
+    
+<select id="levelFilter" onchange="filterByLevel()">
+    <option value="">All Levels</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+</select>
+
+<!-- Search Students -->
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Search students by name or skill..."
+    oninput="searchStudents()"
+>
+
+<select id="sortStudents" onchange="handleSort()">
+    <option value="">Default Order</option>
+    <option value="name">Name A - Z</option>
+    <option value="level">Level: Beginner to Advanced</option>
+</select>
+
+<div id="student-container"></div>
+
+
+
+    </section>
+
+
+    <!-- Add Student Section -->
+    <section class="add-student" id="join">
+
+        <h2>Add Your Skill</h2>
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+        >
+
+
+        <input
+    type="email"
+    id="studentEmail"
+    placeholder="Enter your email"
+>
+
+        <input
+            type="text"
+            id="studentSkill"
+            placeholder="Enter your skill"
+        >
+
+        <select id="studentLevel">
+
+            <option value="Beginner">
+                Beginner
+            </option>
+
+            <option value="Intermediate">
+                Intermediate
+            </option>
+
+            <option value="Advanced">
+                Advanced
+            </option>
+            
+        </select>
+
+         <button onclick="addStudent()">
+        Add Student
+    </button>
+
+
+    </section>
+    <section class="about" id="about">
+
+    <h2>About SkillSwap</h2>
+
+    <p>
+        SkillSwap is a student platform where students
+        can share their skills, connect with others,
+        and learn new skills together.
+    </p>
+
+</section>
+
+
+    <!-- JavaScript -->
+     <!-- Footer Section -->
+<footer class="footer">
+
+    <h3>SkillSwap</h3>
+
+    <p>
+        Learn Skills. Share Knowledge.
+    </p>
+
+    <p>
+        Connect with students and grow together.
+    </p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#students">Students</a>
+        <a href="#about">About</a>
+        <div class="social-links">
+
+    <a href="https://github.com/" target="_blank">
+        GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/" target="_blank">
+        LinkedIn
+    </a>
+
+</div>
+    </div>
+
+    <p class="copyright">
+        © 2026 SkillSwap. All Rights Reserved.
+    </p>
+
+</footer>
+<button id="backToTop" onclick="goToTop()">
+    ↑
+</button>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
